@@ -1,0 +1,1319 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Keeper of the Cabin</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Lora:ital,wght@0,400;0,500;1,400;1,500&family=Raleway:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1410;
+    --parchment: #ede0c8;
+    --blood: #a02020;
+    --ash: #7a6e62;
+    --ember: #d4803a;
+    --fog: #cfc3ae;
+    --gold: #d4aa55;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    background:var(--ink); color:var(--parchment);
+    font-family:'Lora',serif;
+    min-height:100vh; overflow-x:hidden;
+    font-size:18px;
+  }
+  body::before {
+    content:''; position:fixed; inset:0;
+    background:radial-gradient(ellipse at center,transparent 35%,rgba(0,0,0,0.65) 100%);
+    pointer-events:none; z-index:999;
+  }
+  .screen { display:none; min-height:100vh; }
+  .screen.active { display:flex; flex-direction:column; align-items:center; justify-content:center; }
+
+  /* ── INTRO ── */
+  #screen-intro {
+    background:
+      radial-gradient(ellipse at 30% 20%,rgba(196,112,42,0.09) 0%,transparent 55%),
+      radial-gradient(ellipse at 70% 80%,rgba(139,26,26,0.07) 0%,transparent 55%),
+      var(--ink);
+    padding:2.5rem 2rem; text-align:center;
+  }
+  .cabin-art { width:180px;height:180px;margin:0 auto 2rem;animation:flicker 5s ease-in-out infinite; }
+  @keyframes flicker{0%,100%{opacity:1}91%{opacity:1}92%{opacity:.75}93%{opacity:1}95%{opacity:.85}96%{opacity:1}}
+  .title-main {
+    font-family:'Cinzel Decorative',serif;
+    font-size:clamp(1.5rem,4vw,2.3rem); color:var(--gold);
+    letter-spacing:0.04em;
+    text-shadow:0 0 40px rgba(212,170,85,0.25),0 2px 6px rgba(0,0,0,0.9);
+    margin-bottom:0.5rem; animation:fadeInDown 1.2s ease both;
+  }
+  .title-sub {
+    font-family:'Raleway',sans-serif; font-size:0.75rem; color:var(--ash);
+    font-weight:400; letter-spacing:0.3em; text-transform:uppercase;
+    margin-bottom:2rem; animation:fadeInDown 1.2s ease 0.3s both;
+  }
+  @keyframes fadeInDown{from{opacity:0;transform:translateY(-18px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+  @keyframes fadeInUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+
+  .intro-text {
+    max-width:480px; font-size:1.1rem; line-height:2;
+    color:var(--fog); font-style:italic;
+    margin-bottom:2.5rem; animation:fadeIn 1.4s ease 0.5s both;
+  }
+  .name-section { width:100%;max-width:360px;animation:fadeInUp 1s ease 0.9s both; }
+  .field-label {
+    font-family:'Raleway',sans-serif; font-size:0.72rem; font-weight:500;
+    letter-spacing:0.22em; text-transform:uppercase;
+    color:var(--ash); margin-bottom:0.7rem; display:block;
+  }
+  .name-input {
+    width:100%; background:transparent; border:none;
+    border-bottom:1px solid var(--ash); padding:0.6rem 0;
+    font-family:'Lora',serif; font-size:1.2rem;
+    color:var(--parchment); text-align:center;
+    outline:none; transition:border-color 0.3s; caret-color:var(--ember);
+  }
+  .name-input:focus { border-color:var(--gold); }
+  .name-input::placeholder { color:var(--ash); font-style:italic; }
+  .btn-begin {
+    margin-top:2rem; background:transparent;
+    border:1px solid var(--blood); color:var(--parchment);
+    font-family:'Raleway',sans-serif; font-size:0.8rem; font-weight:500;
+    letter-spacing:0.28em; text-transform:uppercase;
+    padding:0.9rem 2.6rem; cursor:pointer;
+    transition:all 0.3s; position:relative; overflow:hidden;
+  }
+  .btn-begin::before {
+    content:''; position:absolute; inset:0;
+    background:var(--blood); transform:translateX(-100%); transition:transform 0.3s;
+  }
+  .btn-begin:hover::before { transform:translateX(0); }
+  .btn-begin span { position:relative; z-index:1; }
+
+  /* ── PROFILE SCREEN ── */
+  #screen-profile {
+    background:
+      radial-gradient(ellipse at 50% 30%,rgba(139,26,26,0.08) 0%,transparent 60%),
+      var(--ink);
+    padding:2.5rem 2rem; text-align:center;
+  }
+  .profile-title {
+    font-family:'Cinzel Decorative',serif;
+    font-size:clamp(1.1rem,3vw,1.6rem); color:var(--gold);
+    margin-bottom:0.8rem; animation:fadeInDown 0.8s ease both;
+    text-shadow:0 0 30px rgba(212,170,85,0.2);
+  }
+  .profile-sub {
+    font-family:'Raleway',sans-serif; font-size:0.72rem; font-weight:400;
+    letter-spacing:0.25em; text-transform:uppercase;
+    color:var(--ash); margin-bottom:2.5rem;
+    animation:fadeIn 0.8s ease 0.2s both;
+  }
+  .profile-scene {
+    max-width:480px; font-size:1.1rem; line-height:1.95;
+    color:var(--parchment); font-style:italic;
+    margin:0 auto 2.5rem; animation:fadeIn 1s ease 0.3s both;
+  }
+  .profile-question {
+    font-family:'Raleway',sans-serif; font-size:0.9rem; font-weight:400;
+    color:var(--fog); letter-spacing:0.05em;
+    margin-bottom:1.8rem; animation:fadeIn 1s ease 0.5s both;
+  }
+  .profile-cards {
+    display:flex; gap:1.2rem; justify-content:center; flex-wrap:wrap;
+    animation:fadeInUp 0.8s ease 0.6s both;
+  }
+  .profile-card {
+    width:210px; padding:1.5rem 1.3rem;
+    border:1px solid rgba(122,110,98,0.4);
+    background:transparent; color:var(--parchment);
+    cursor:pointer; transition:all 0.3s; text-align:center;
+  }
+  .profile-card:hover { border-color:var(--ember); background:rgba(212,128,58,0.06); }
+  .profile-card .card-icon { font-size:1.8rem; margin-bottom:0.8rem; display:block; }
+  .profile-card .card-title {
+    font-family:'Cinzel Decorative',serif; font-size:0.9rem;
+    color:var(--gold); margin-bottom:0.6rem;
+  }
+  .profile-card .card-desc {
+    font-family:'Raleway',sans-serif; font-size:0.78rem; font-weight:400;
+    color:var(--ash); line-height:1.65;
+  }
+  .profile-card.cordial:hover { border-color:var(--gold); }
+  .profile-card.desconfiado:hover { border-color:var(--blood); }
+
+  /* ── GAME ── */
+  #screen-game {
+    background:radial-gradient(ellipse at 15% 50%,rgba(196,112,42,0.05) 0%,transparent 60%),var(--ink);
+    padding:2.5rem 1.5rem; align-items:stretch;
+  }
+  .game-container { max-width:720px; margin:0 auto; width:100%; }
+  .progress-bar-wrap { display:flex; gap:4px; margin-bottom:2.5rem; opacity:0.5; }
+  .progress-pip { flex:1; height:2px; background:var(--ash); transition:background 0.5s; }
+  .progress-pip.done    { background:var(--gold); }
+  .progress-pip.current { background:var(--ember); }
+  .act-label {
+    font-family:'Raleway',sans-serif; font-size:0.7rem; font-weight:500;
+    letter-spacing:0.32em; text-transform:uppercase;
+    color:var(--blood); margin-bottom:1.1rem;
+    opacity:0; animation:fadeIn 0.5s ease forwards;
+  }
+  .narrative-box {
+    background:rgba(240,230,208,0.04);
+    border-left:2px solid rgba(122,110,98,0.45);
+    padding:1.4rem 1.7rem; margin-bottom:2rem;
+    font-style:italic; font-size:1.15rem; line-height:2;
+    color:var(--parchment);
+    opacity:0; animation:fadeIn 0.8s ease 0.2s forwards;
+  }
+  .question-competence {
+    font-family:'Raleway',sans-serif; font-size:0.68rem; font-weight:500;
+    letter-spacing:0.2em; text-transform:uppercase;
+    color:var(--ash); margin-bottom:0.5rem;
+    opacity:0; animation:fadeIn 0.5s ease 0.3s forwards;
+  }
+  .question-text {
+    font-family:'Raleway',sans-serif; font-weight:400;
+    font-size:1.05rem; line-height:1.75; color:var(--fog);
+    margin-bottom:1.8rem;
+    opacity:0; animation:fadeInDown 0.6s ease 0.4s forwards;
+  }
+  .options-grid {
+    display:flex; flex-direction:column; gap:0.9rem;
+    opacity:0; animation:fadeInUp 0.6s ease 0.6s forwards;
+  }
+  .option-btn {
+    background:transparent; border:1px solid rgba(122,110,98,0.38);
+    color:var(--parchment); font-family:'Lora',serif;
+    font-size:1.1rem; padding:1.2rem 1.5rem; text-align:left;
+    cursor:pointer; transition:border-color 0.22s,background 0.22s,opacity 0.3s,color 0.3s;
+    line-height:1.6;
+  }
+  .option-btn:hover { border-color:var(--ember); background:rgba(212,128,58,0.06); }
+  .option-btn.chosen-correct { border-color:var(--gold); background:rgba(212,170,85,0.1); pointer-events:none; }
+  .option-btn.chosen-err     { border-color:rgba(122,110,98,0.55); background:rgba(122,110,98,0.06); pointer-events:none; }
+  .option-btn.neutral        { border-color:rgba(122,110,98,0.1); color:rgba(237,224,200,0.22); pointer-events:none; }
+  .option-btn.neutral:hover  { border-color:rgba(122,110,98,0.1); background:transparent; }
+  .feedback-box {
+    margin-top:1.6rem; padding:1.2rem 1.5rem;
+    border-left:2px solid var(--ember);
+    font-style:italic; font-size:1.05rem; line-height:1.9;
+    color:var(--parchment); opacity:0; transition:opacity 0.5s;
+  }
+  .feedback-box.correct { border-color:var(--gold); }
+  .feedback-box.err     { border-color:var(--ash); color:var(--fog); }
+  .feedback-box.show    { opacity:1; }
+  .btn-next {
+    margin-top:2rem; background:transparent;
+    border:1px solid var(--ash); color:var(--ash);
+    font-family:'Raleway',sans-serif; font-size:0.78rem; font-weight:500;
+    letter-spacing:0.25em; text-transform:uppercase;
+    padding:0.85rem 2.2rem; cursor:pointer; transition:all 0.3s; display:none;
+  }
+  .btn-next.show { display:inline-block; }
+  .btn-next:hover { border-color:var(--parchment); color:var(--parchment); }
+
+  /* ── GLOSSARY TOOLTIP ── */
+  .gloss {
+    border-bottom: 1px dotted rgba(212,170,85,0.5);
+    cursor: help;
+    position: relative;
+    display: inline;
+    transition: border-color 0.2s;
+  }
+  .gloss:hover { border-color: var(--gold); }
+  .gloss-tip {
+    display: none;
+    position: fixed;
+    background: #2a2018;
+    border: 1px solid rgba(212,170,85,0.35);
+    padding: 0.55rem 0.9rem;
+    font-family: 'Raleway', sans-serif;
+    font-size: 0.82rem;
+    font-style: normal;
+    color: var(--fog);
+    white-space: nowrap;
+    z-index: 4000;
+    pointer-events: none;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.5);
+    letter-spacing: 0.01em;
+  }
+  .gloss-tip .tip-word {
+    color: var(--gold);
+    font-weight: 500;
+    margin-right: 0.4rem;
+  }
+  .gloss-tip.visible { display: block; }
+
+  /* ── ENDING ── */
+  #screen-ending {
+    background:radial-gradient(ellipse at center,rgba(139,26,26,0.07) 0%,transparent 70%),var(--ink);
+    padding:3rem 2rem; text-align:center;
+  }
+  .ending-level { display:none; } /* hidden from student — goes to sheet only */
+  .ending-title {
+    font-family:'Cinzel Decorative',serif;
+    font-size:clamp(1.3rem,3.5vw,2rem); color:var(--gold);
+    margin-bottom:2rem; animation:fadeInDown 1s ease 0.3s both;
+    text-shadow:0 0 25px rgba(212,170,85,0.18);
+  }
+  .divider { width:100px;height:1px;background:linear-gradient(to right,transparent,var(--ash),transparent);margin:1.5rem auto; }
+  .score-chips {
+    display:flex; gap:0.9rem; justify-content:center; flex-wrap:wrap;
+    margin-bottom:1.8rem; animation:fadeIn 1s ease 0.7s both;
+  }
+  .chip {
+    font-family:'Raleway',sans-serif; font-size:0.72rem; font-weight:500;
+    letter-spacing:0.18em; text-transform:uppercase;
+    padding:0.35rem 0.9rem; border:1px solid var(--ash); color:var(--ash);
+  }
+  .chip.hi { border-color:var(--gold); color:var(--gold); }
+  .ending-narrative {
+    max-width:580px; font-size:1.12rem; line-height:2.1;
+    color:var(--parchment); font-style:italic;
+    margin:0 auto 2.5rem; animation:fadeIn 1.2s ease 0.6s both;
+  }
+  .ending-feedback {
+    max-width:540px; margin:0 auto 3rem;
+    padding:1.4rem 1.7rem; border:1px solid rgba(122,110,98,0.32);
+    font-family:'Raleway',sans-serif; font-size:0.9rem; font-weight:400;
+    line-height:1.9; color:var(--fog);
+    text-align:left; animation:fadeIn 1.2s ease 1s both;
+  }
+  .ending-feedback strong {
+    color:var(--ember); display:block;
+    margin-bottom:0.45rem; margin-top:0.9rem;
+    letter-spacing:0.18em; text-transform:uppercase; font-size:0.68rem;
+    font-family:'Raleway',sans-serif; font-weight:500;
+  }
+  .ending-feedback strong:first-child { margin-top:0; }
+  .btn-restart {
+    background:transparent; border:1px solid var(--ash); color:var(--ash);
+    font-family:'Raleway',sans-serif; font-size:0.78rem; font-weight:500;
+    letter-spacing:0.25em; text-transform:uppercase;
+    padding:0.85rem 2.2rem; cursor:pointer; transition:all 0.3s;
+    animation:fadeIn 1s ease 1.5s both;
+  }
+  .btn-restart:hover { border-color:var(--parchment); color:var(--parchment); }
+
+  /* ── CONTEXT SCREEN ── */
+  #screen-context {
+    background:
+      radial-gradient(ellipse at 40% 30%, rgba(196,112,42,0.07) 0%, transparent 55%),
+      var(--ink);
+    padding:2.5rem 2rem; text-align:center;
+  }
+  .context-label {
+    font-family:'Raleway',sans-serif; font-size:0.7rem; font-weight:500;
+    letter-spacing:0.35em; text-transform:uppercase;
+    color:var(--blood); margin-bottom:1.5rem;
+    animation:fadeIn 0.8s ease both;
+  }
+  .context-title {
+    font-family:'Cinzel Decorative',serif;
+    font-size:clamp(1rem,2.5vw,1.5rem); color:var(--gold);
+    margin-bottom:2rem;
+    animation:fadeInDown 0.8s ease 0.2s both;
+    text-shadow:0 0 20px rgba(212,170,85,0.15);
+  }
+  .context-block {
+    max-width:520px; margin:0 auto 1.5rem;
+    background:rgba(240,230,208,0.03);
+    border-left:2px solid rgba(122,110,98,0.4);
+    padding:1.2rem 1.6rem;
+    animation:fadeIn 0.8s ease 0.4s both;
+  }
+  .context-block p {
+    font-family:'Raleway',sans-serif; font-size:0.95rem;
+    line-height:1.85; color:var(--parchment); margin-bottom:0.7rem;
+  }
+  .context-block p:last-child { margin-bottom:0; }
+  .context-block .ctx-label {
+    font-size:0.68rem; letter-spacing:0.2em; text-transform:uppercase;
+    color:var(--ash); margin-bottom:0.5rem; display:block;
+  }
+  .context-note {
+    max-width:520px; margin:0 auto 2.5rem;
+    font-family:'Raleway',sans-serif; font-size:0.85rem;
+    color:var(--ash); font-style:italic; line-height:1.7;
+    animation:fadeIn 0.8s ease 0.6s both;
+  }
+  .btn-start {
+    background:transparent; border:1px solid var(--ember); color:var(--parchment);
+    font-family:'Raleway',sans-serif; font-size:0.8rem; font-weight:500;
+    letter-spacing:0.28em; text-transform:uppercase;
+    padding:0.9rem 2.6rem; cursor:pointer;
+    transition:all 0.3s; position:relative; overflow:hidden;
+    animation:fadeIn 0.8s ease 0.8s both;
+  }
+  .btn-start::before {
+    content:''; position:absolute; inset:0;
+    background:var(--ember); transform:translateX(-100%); transition:transform 0.3s;
+  }
+  .btn-start:hover::before { transform:translateX(0); }
+  .btn-start span { position:relative; z-index:1; }
+  .fade-cover { position:fixed;inset:0;background:var(--ink);z-index:8000;opacity:0;pointer-events:none;transition:opacity 0.55s; }
+  .fade-cover.show { opacity:1;pointer-events:all; }
+  .sending-overlay { position:fixed;inset:0;background:rgba(0,0,0,0.8);display:none;flex-direction:column;align-items:center;justify-content:center;z-index:9000; }
+  .sending-overlay.show { display:flex; }
+  .sending-text { font-family:'Raleway',sans-serif;font-size:0.82rem;letter-spacing:0.3em;text-transform:uppercase;color:var(--ash);animation:pulse 1.5s ease infinite; }
+  @keyframes pulse{0%,100%{opacity:0.35}50%{opacity:1}}
+</style>
+</head>
+<body>
+
+<div class="fade-cover" id="fade-cover"></div>
+<div class="sending-overlay" id="sending-overlay"><p class="sending-text">Registrando sua história...</p></div>
+<div class="gloss-tip" id="gloss-tip"><span class="tip-word" id="tip-word"></span><span id="tip-def"></span></div>
+
+<!-- ── INTRO ── -->
+<div class="screen active" id="screen-intro">
+  <svg class="cabin-art" viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="140" cy="30" r="18" fill="rgba(212,170,85,0.1)" stroke="rgba(212,170,85,0.22)" stroke-width="1"/>
+    <circle cx="145" cy="27" r="13" fill="#1a1410"/>
+    <polygon points="10,160 25,100 40,160" fill="#111" stroke="rgba(122,110,98,0.4)" stroke-width="1"/>
+    <polygon points="5,160 22,95 39,160" fill="#0d0d0b" stroke="rgba(122,110,98,0.2)" stroke-width="0.5"/>
+    <polygon points="140,160 158,95 176,160" fill="#111" stroke="rgba(122,110,98,0.4)" stroke-width="1"/>
+    <polygon points="145,160 160,108 175,160" fill="#0d0d0b" stroke="rgba(122,110,98,0.2)" stroke-width="0.5"/>
+    <rect x="45" y="100" width="90" height="60" fill="#1c1410" stroke="rgba(122,110,98,0.5)" stroke-width="1.5"/>
+    <polygon points="35,105 90,65 145,105" fill="#120f0c" stroke="rgba(122,110,98,0.6)" stroke-width="1.5"/>
+    <rect x="78" y="130" width="24" height="30" fill="#0d0b09" stroke="rgba(122,110,98,0.3)" stroke-width="1"/>
+    <rect x="52" y="112" width="22" height="18" fill="rgba(212,128,58,0.18)" stroke="rgba(122,110,98,0.45)" stroke-width="1"/>
+    <rect x="52" y="112" width="22" height="18" fill="url(#wg)" opacity="0.7"/>
+    <rect x="106" y="112" width="22" height="18" fill="rgba(212,128,58,0.1)" stroke="rgba(122,110,98,0.45)" stroke-width="1"/>
+    <path d="M105 65 Q108 55 105 45 Q102 35 106 25" stroke="rgba(122,110,98,0.3)" stroke-width="2" fill="none"/>
+    <line x1="0" y1="160" x2="180" y2="160" stroke="rgba(122,110,98,0.22)" stroke-width="1"/>
+    <defs>
+      <radialGradient id="wg" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="rgba(212,128,58,0.9)"/>
+        <stop offset="100%" stop-color="transparent"/>
+      </radialGradient>
+    </defs>
+  </svg>
+
+  <h1 class="title-main">The Keeper of the Cabin</h1>
+  <p class="title-sub">Uma história em inglês</p>
+
+  <p class="intro-text">
+    É tarde da noite. A floresta está quieta.<br>
+    Alguém bate na sua porta.<br><br>
+    <em>O que você diz importa.</em>
+  </p>
+
+  <div class="name-section">
+    <label class="field-label" for="player-name">Código de matrícula</label>
+    <input type="text" id="player-name" class="name-input"
+      placeholder="Ex: AS001"
+      maxlength="10" autocomplete="off"
+      style="text-transform:uppercase;letter-spacing:0.15em;font-size:1.4rem"/>
+    <div style="text-align:center;margin-top:0.5rem">
+      <p style="font-family:'Raleway',sans-serif;font-size:0.75rem;color:var(--ash);font-style:italic">
+        Seu código foi enviado pela professora
+      </p>
+    </div>
+    <div style="text-align:center">
+      <button class="btn-begin" onclick="goToProfile()"><span>Entrar na cabana</span></button>
+    </div>
+  </div>
+</div>
+
+<!-- ── PROFILE ── -->
+<div class="screen" id="screen-profile">
+  <p class="profile-title">Quem é você?</p>
+  <p class="profile-sub">Escolha seu perfil</p>
+  <p class="profile-scene">
+    It is late at night. The forest is quiet.<br>
+    Someone knocks on your door.
+  </p>
+  <p class="profile-question">Você é o tipo de pessoa que...</p>
+  <div class="profile-cards">
+    <button class="profile-card cordial" onclick="selectProfile('cordial')">
+      <span class="card-icon">🕯️</span>
+      <div class="card-title">Cordial</div>
+      <div class="card-desc">Acredita em ajudar as pessoas, mesmo as que não conhece.</div>
+    </button>
+    <button class="profile-card desconfiado" onclick="selectProfile('desconfiado')">
+      <span class="card-icon">🔒</span>
+      <div class="card-title">Desconfiado</div>
+      <div class="card-desc">Não confia em estranhos. Especialmente à meia-noite.</div>
+    </button>
+  </div>
+</div>
+
+<!-- ── CONTEXT ── -->
+<div class="screen" id="screen-context">
+  <div class="context-label">Antes de começar</div>
+  <h2 class="context-title" id="ctx-title">O Guardião</h2>
+
+  <div class="context-block" id="ctx-block">
+    <!-- filled by JS based on profile -->
+  </div>
+
+  <p class="context-note" id="ctx-note">
+    <!-- filled by JS -->
+  </p>
+
+  <button class="btn-start" onclick="startGame()"><span>Começar a história →</span></button>
+</div>
+
+<!-- ── GAME ── -->
+<div class="screen" id="screen-game">
+  <div class="game-container">
+    <div class="progress-bar-wrap"   id="progress-bar"></div>
+    <div class="act-label"           id="act-label"></div>
+    <div class="narrative-box"       id="narrative-box"></div>
+    <div class="question-competence" id="question-competence"></div>
+    <div class="question-text"       id="question-text"></div>
+    <div class="options-grid"        id="options-grid"></div>
+    <div class="feedback-box"        id="feedback-box"></div>
+    <button class="btn-next"         id="btn-next" onclick="nextQuestion()">Continuar →</button>
+  </div>
+</div>
+
+<!-- ── ENDING ── -->
+<div class="screen" id="screen-ending">
+  <div class="ending-level"     id="ending-level"></div>
+  <h2  class="ending-title"     id="ending-title"></h2>
+  <div class="divider"></div>
+  <div class="score-chips"      id="score-chips"></div>
+  <p   class="ending-narrative" id="ending-narrative"></p>
+  <div class="ending-feedback"  id="ending-feedback"></div>
+  <button class="btn-restart"   onclick="restartGame()">Jogar novamente</button>
+</div>
+
+<script>
+// ── GLOSSARY ──────────────────────────────────────────────────
+// Words clickable in narratives only — never in answer options
+const GLOSSARY = {
+  // ── Basic nouns & adjectives (Act I) ──
+  'knock':'bater (na porta)',
+  'knocks':'bate (na porta)',
+  'wet':'molhado/a',
+  'cold':'frio / com frio',
+  'scared':'assustado/a',
+  'lost':'perdido/a',
+  'safe':'em segurança / seguro',
+  'fire':'fogo / lareira',
+  'door':'porta',
+  'lock':'fechadura',
+  'window':'janela',
+  'coat':'casaco',
+  'torn':'rasgado/a',
+  'bag':'bolsa / mochila',
+  'trail':'trilha / caminho',
+  'forest':'floresta',
+  'cabin':'cabana',
+  'floor':'chão / assoalho',
+  'floorboard':'tábua do assoalho',
+  'wall':'parede',
+  'shelf':'prateleira',
+  'radio':'rádio',
+  'map':'mapa',
+  'photo':'foto',
+  'photograph':'fotografia',
+  'notebook':'caderno',
+  'diary':'diário',
+  'handwriting':'letra / caligrafia',
+  'contract':'contrato',
+  'wires':'fios',
+  'mirror':'espelho',
+  'reflection':'reflexo',
+  'corridor':'corredor',
+  'smell':'cheiro',
+  'noise':'barulho / ruído',
+  'light':'luz',
+  'dark':'escuro / escuridão',
+  'night':'noite',
+  'quiet':'quieto / silencioso',
+  'silent':'silencioso',
+  'shaking':'tremendo',
+  'shook':'tremeu',
+  'blinked':'piscou',
+  'blink':'piscar',
+  'familiar':'familiar / conhecido',
+  'permanent':'permanente',
+  'arrangement':'acordo / contrato',
+  'deliberate':'deliberado / intencional',
+  'facade':'fachada / aparência',
+  'depravity':'depravação',
+  'denial':'negação',
+  'exile':'exílio',
+  'caretaker':'zelador / guardião',
+  'strangers':'estranhos / desconhecidos',
+  'pretence':'fingimento / aparência',
+  'iteration':'repetição / ciclo',
+  // ── Verbs (Act I feedbacks) ──
+  'stops':'para / interrompe',
+  'understood':'entendeu',
+  'steps':'dá um passo',
+  'clutches':'agarra / aperta',
+  'tighter':'mais forte',
+  'nods':'faz que sim com a cabeça',
+  'tilts':'inclina',
+  'dissolved':'dissolveu / sumiu',
+  'steadies':'estabiliza / acalma',
+  'obeys':'obedece',
+  'curls':'enrola / deita',
+  'trusting':'confiando',
+  'exhausted':'exausto/a',
+  'hesitates':'hesita',
+  'freezes':'congela / para',
+  'bites':'morde',
+  'reconstructs':'reconstrói',
+  'glances':'olha rapidamente',
+  'confirms':'confirma',
+  'pretended':'fingiu',
+  // ── Adjectives & expressions (feedbacks) ──
+  'steady':'firme / estável',
+  'precise':'preciso / exato',
+  'rehearsed':'ensaiado / decorado',
+  'reassuring':'tranquilizador',
+  'vaguely':'vagamente',
+  'approximately':'aproximadamente',
+  'immediately':'imediatamente',
+  'deliberately':'deliberadamente',
+  'undeniable':'inegável',
+  'impersonal':'impessoal',
+  'verdict':'veredito / conclusão',
+  'threshold':'limiar / entrada',
+  // ── Act II & III specific ──
+  'confronts':'confronta / enfrenta',
+  'confront':'confrontar / enfrentar',
+  'timeline':'linha do tempo',
+  'sequence':'sequência / ordem',
+  'panel':'painel / placa',
+  'loose':'solto / frouxo',
+  'deliberately':'deliberadamente',
+  'damage':'dano / estrago',
+  'precise':'preciso / exato',
+  'decade':'década',
+  'decades':'décadas',
+  'survived':'sobreviveu',
+  'survive':'sobreviver',
+  'folded':'dobrado/a',
+  'document':'documento',
+  'underlined':'sublinhado/a',
+  'entry':'entrada / registro',
+  'sentence':'frase',
+  'presses':'pressiona / aperta',
+  'lips':'lábios',
+  'landed':'chegou / pousou',
+  'conviction':'convicção / certeza',
+  'cracked':'rachou / abriu',
+  'whispers':'sussurra',
+  'barely':'mal / quase não',
+  'backshift':'recuo temporal',
+  'urgency':'urgência',
+  'composure':'compostura / calma',
+  'shallow':'raso / fraco',
+  'unravelling':'se desfazendo',
+  'hesitates':'hesita',
+  'fraction':'fração / instante',
+  'incident':'incidente',
+  'obeyed':'obedeceu',
+  'concern':'preocupação',
+  'dressed':'vestido / disfarçado',
+  'possibility':'possibilidade',
+  'architecture':'arquitetura / estrutura',
+  'collapsed':'colapsou / desmoronou',
+  'intention':'intenção',
+  'mismatch':'incompatibilidade / erro',
+  'aligned':'alinhado',
+  'declaration':'declaração',
+  'ripples':'ondula / treme',
+  'unlocks':'destrava / abre',
+  'misshapen':'deformado / torto',
+  'displaced':'deslocado',
+  'fronted':'colocado à frente',
+  'adverbial':'expressão adverbial',
+  'causative':'estrutura causativa',
+  'impose':'impor',
+  'outcome':'resultado / desfecho',
+  'unrepeatable':'irrepetível',
+  'precise':'preciso',
+  'agency':'poder de agir / autonomia',
+  'exercise':'exercer / usar',
+  'stuttered':'gagrejou / travou',
+  'considers':'considera / pensa em',
+  'refusing':'recusar',
+  'history':'história / passado',
+};
+
+function renderNarrative(text){
+  if(!text) return '';
+  // Split on word boundaries, wrap glossed words in .gloss spans
+  return text.replace(/\b([a-zA-Z']+)\b/g, (match)=>{
+    const key = match.toLowerCase().replace(/'/g,'');
+    if(GLOSSARY[key]){
+      return `<span class="gloss" data-word="${match}" data-def="${GLOSSARY[key]}">${match}</span>`;
+    }
+    return match;
+  });
+}
+
+// Tooltip logic
+const tip = document.getElementById('gloss-tip');
+const tipWord = document.getElementById('tip-word');
+const tipDef  = document.getElementById('tip-def');
+
+document.addEventListener('mouseover', e=>{
+  const el = e.target.closest('.gloss');
+  if(!el){ tip.classList.remove('visible'); return; }
+  tipWord.textContent = el.dataset.word;
+  tipDef.textContent  = '→ ' + el.dataset.def;
+  tip.classList.add('visible');
+});
+
+document.addEventListener('mousemove', e=>{
+  if(!tip.classList.contains('visible')) return;
+  const x = e.clientX + 14;
+  const y = e.clientY - 36;
+  const maxX = window.innerWidth  - tip.offsetWidth  - 10;
+  const maxY = window.innerHeight - tip.offsetHeight - 10;
+  tip.style.left = Math.min(x, maxX) + 'px';
+  tip.style.top  = Math.max(10, Math.min(y, maxY)) + 'px';
+});
+
+document.addEventListener('mouseout', e=>{
+  if(!e.target.closest('.gloss')) tip.classList.remove('visible');
+});
+
+// Touch support for mobile
+document.addEventListener('click', e=>{
+  const el = e.target.closest('.gloss');
+  if(!el){ tip.classList.remove('visible'); return; }
+  e.stopPropagation();
+  tipWord.textContent = el.dataset.word;
+  tipDef.textContent  = '→ ' + el.dataset.def;
+  const rect = el.getBoundingClientRect();
+  tip.style.left = Math.min(rect.left, window.innerWidth - 200) + 'px';
+  tip.style.top  = (rect.bottom + 8) + 'px';
+  tip.classList.add('visible');
+});
+
+// ── CONFIG ────────────────────────────────────────────────────
+const SHEET_URL = "https://script.google.com/macros/s/AKfycbxDfA57nGKUO5Mgl8_GcyvI_E2h-SCDOsmeT9CveWPIlw58f4wxc123R_mgs59FYack/exec";
+
+const BLOCK_RANGES = [
+  { start:0,  end:9,  levels:['A1','A2'], group:'A' },
+  { start:10, end:16, levels:['B1','B2'], group:'B' },
+  { start:17, end:20, levels:['C1','C2'], group:'C' },
+];
+
+// ── QUESTIONS ─────────────────────────────────────────────────
+// Each question has one correct option per profile (cordial/desconfiado)
+// plus three mapped errors. The game shows only the matching correct option.
+const questions = [
+
+  // ── A1 — MOMENTO 1: O Encontro (normal, cotidiano) ───────────
+  { id:"Q1", act:"Ato I — A Chegada", level:"A1", competence:"Verbos Auxiliares",
+    narrative:"It is late at night. The forest is quiet. Someone knocks on your door. Knock. Knock. Knock. You look out the window. Two people. They are wet. They are cold.",
+    question:"Alguém está na porta. O que você diz?",
+    correct:{
+      cordial:   { text:"How can I help you?",    feedback:"The woman stops shaking for a second. She understood you. Good." },
+      desconfiado:{ text:"What do you want?",      feedback:"The man looks at you. He is not happy. But he understood." }
+    },
+    errors:[
+      { text:"What you want?",          gap:"Missing auxiliary 'do' in Wh- question",      feedback:"The two people look at each other. They don't understand. The woman steps back." },
+      { text:"Who you is?",             gap:"Verb To Be word order error",                 feedback:"The man opens his mouth. Then closes it. Your words don't make sense to him." },
+      { text:"You want what, exactly?", gap:"Inversion error / register confusion",        feedback:"The woman looks at the door. She doesn't understand. She doesn't move." }
+    ]
+  },
+  { id:"Q2", act:"Ato I — A Chegada", level:"A1", competence:"Verbo To Be + Adjetivos",
+    narrative:"You look at them more carefully. They are very tired. They are very scared. You open the door a little. The cold air comes in. And something else — a smell. Like old paper. Like the inside of this cabin.",
+    question:"Você os observa pela janela. O que você diz?",
+    correct:{
+      cordial:   { text:"You are safe here. Come in.",  feedback:"The woman almost smiles. It's the first time she's looked at you without fear." },
+      desconfiado:{ text:"You are cold and lost.",       feedback:"He nods once. He knows exactly where he stands with you — and somehow, that steadies him." }
+    },
+    errors:[
+      { text:"They is very scared.",  gap:"Subject-verb agreement error (To Be)",   feedback:"One of them frowns. They repeat your sentence. They don't understand." },
+      { text:"You are losts.",        gap:"Adjective pluralization error",           feedback:"She tilts her head. The word dissolved before it reached her." },
+      { text:"They be cold outside.", gap:"Base form instead of conjugated To Be",  feedback:"He looks at the woman. Then at you. Something is wrong with your words." }
+    ]
+  },
+
+  // ── A2 — MOMENTO 2: A Estranheza (algo não bate) ─────────────
+  { id:"Q3", act:"Ato I — A Chegada", level:"A2", competence:"Imperativos",
+    narrative:"The woman lifts her hand. She is not angry. She needs help. You look at the door lock. It is very old. You try to remember the last time you used it — and you can't.",
+    question:"Você abre a porta? O que você diz?",
+    correct:{
+      cordial:   { text:"Come in. Sit by the fire.",        feedback:"She comes in fast. She sits near the fire. She looks younger than you thought." },
+      desconfiado:{ text:"Don't move. Stay where you are.", feedback:"They stop. Good. You need a moment to think. The forest is very quiet now." }
+    },
+    errors:[
+      { text:"Not come in. Is dangerous.",  gap:"Imperative negation error — missing 'don't'",  feedback:"The man looks at the woman. They don't move. Your words don't work." },
+      { text:"You come in now, please.",    gap:"Subject included in imperative structure",      feedback:"She moves, then stops. Is it a question or a command? She is not sure." },
+      { text:"Come in no, stay outside.",   gap:"L1 interference / word order error",           feedback:"He goes in, then goes back. Your sentence says two things at once." }
+    ]
+  },
+  { id:"Q4", act:"Ato I — A Chegada", level:"A2", competence:"Possessivos",
+    narrative: null,
+    narrativePorPerfil:{
+      cordial:"They are inside now. The woman has a small bag. The man has nothing — only a torn coat. You look at the coat. You have seen it before. You are sure. But you live alone. You always live alone.",
+      desconfiado:"They are still outside. The woman holds a small bag in front of her chest. The man has nothing — only a torn coat. You look at the coat through the glass. You have seen it before. You are sure of it. But you live alone. You always live alone."
+    },
+    question:"Você olha para os pertences deles. O que você diz?",
+    correct:{
+      cordial:   { text:"Is this your bag?",                               feedback:"She gives you the bag slowly. It is the only thing she has. Maybe." },
+      desconfiado:{ text:"Their coats are soaked. Leave them by the door.", feedback:"He nods. He puts the coat by the door — on the outside. He is very cold. He doesn't complain." }
+    },
+    errors:[
+      { text:"Is this bag of you?",         gap:"Possessive pronoun vs. 'of' structure error",         feedback:"She holds the bag tighter. She doesn't understand your question." },
+      { text:"What is the name of they?",   gap:"Object pronoun used as possessive",                   feedback:"He looks at the bag. Then at you. Something is wrong with the sentence." },
+      { text:"This is they bag.",           gap:"Subject pronoun used instead of possessive adjective", feedback:"She opens her mouth. Closes it. Something is not right." }
+    ]
+  },
+  { id:"Q5", act:"Ato I — A Chegada", level:"A2", competence:"Presente Simples — Rotina",
+    narrative: null,
+    narrativePorPerfil:{
+      cordial:"They look around the cabin. On the wall, there is a photo. Three people stand in front of the cabin. You look closer. One of them is you. But you don't remember this photo. You don't remember those people.",
+      desconfiado:"They are still outside. They look cold and very tired. Through the window, you see the woman look at the wall of your cabin. She sees the photo. She stops. She looks at you — then at the photo — then at you again. Her face changes."
+    },
+    question:"Você explica quem é e por que está aqui. O que você diz?",
+    correct:{
+      cordial:   { text:"I work here. The owner visits sometimes.",  feedback:"The man relaxes a little. A caretaker. That is normal. He wants things to make sense." },
+      desconfiado:{ text:"I live here alone. I keep the cabin.",     feedback:"She nods slowly through the glass. Her eyes go back to the photo on the wall." }
+    },
+    errors:[
+      { text:"I am live here alone.",         gap:"Present continuous used instead of simple present",             feedback:"They look at each other. Your sentence is not right." },
+      { text:"I no have a phone.",            gap:"Missing auxiliary in negation (L1 interference)",              feedback:"He checks his pocket. Then remembers. He has no phone either." },
+      { text:"I lives here since long time.", gap:"Subject-verb agreement + 'since' misuse with simple present",  feedback:"She nods slowly. She understands 'here' and 'long time.' Not the rest." }
+    ]
+  },
+  { id:"Q6", act:"Ato I — A Chegada", level:"A2", competence:"Passado Simples",
+    narrative: null,
+    narrativePorPerfil:{
+      cordial:"The woman speaks first. Her voice is calm. But her hands shake. She says they walked for two days on the trail. But you know this trail. It ends very far from here. It is not possible to walk here from there. Not in two days.",
+      desconfiado:"Then the wind comes. It is fast and very cold. The woman falls against the door. The man tries to hold her. He can't. You open the door. Not because you want to. Because you have no choice. They are inside now. The woman is on the floor. She speaks first. Her voice is very quiet."
+    },
+    question:"Você quer entender o que aconteceu com eles. O que você pergunta?",
+    correct:{
+      cordial:   { text:"What happened to you out there?", feedback:"She breathes out. Someone asked the right question. She starts to talk — and doesn't stop." },
+      desconfiado:{ text:"When did you leave the trail?",  feedback:"He answers fast. Short and clear. Maybe too clear. You are not sure." }
+    },
+    errors:[
+      { text:"When you leaved the trail?",      gap:"Irregular verb error + missing auxiliary in question", feedback:"She opens her mouth. Closes it. The question didn't come through." },
+      { text:"What did happened to you?",       gap:"Double past marking error",                           feedback:"He frowns. The grammar stopped him before he could begin." },
+      { text:"You go where, before come here?", gap:"L1 interference / bare infinitive error",             feedback:"She looks at the window. The question came out wrong." }
+    ]
+  },
+  { id:"Q7", act:"Ato I — A Chegada", level:"A2", competence:"There is / There are",
+    narrative:"It is quiet outside. No wind. No animals. Nothing. You look at the fire. It is smaller now — but you did not touch it. You look at the back room door. It is open. You always keep it closed.",
+    question:"Você fala sobre o que tem na cabana. O que você diz?",
+    correct:{
+      cordial:   { text:"There is a bed in the back. You can use it.", feedback:"The woman's eyes get wet for just a second. 'Thank you,' she says. Only that." },
+      desconfiado:{ text:"There are no extra blankets. Make do.",       feedback:"He doesn't complain. He sits on the floor. You respect that." }
+    },
+    errors:[
+      { text:"There are a bed in the back.",     gap:"There is/are agreement error",                  feedback:"She looks at the back room door. She tries to understand what you said." },
+      { text:"Is there beds here?",              gap:"Question inversion + plural agreement error",   feedback:"He thinks about the sentence. Nods slowly. He is not sure what you mean." },
+      { text:"There have blankets in the room.", gap:"'Have' used instead of 'is/are'",              feedback:"She walks toward the room, then stops. The sentence didn't confirm anything." }
+    ]
+  },
+
+  // ── A2 — MOMENTO 3: O Pressentimento (algo está muito errado) ─
+  { id:"Q8", act:"Ato I — A Chegada", level:"A2", competence:"Can / Can't",
+    narrative:"The fire is very small now. The man looks at the radio on the shelf. His face changes. He knows this radio. You are sure of it. But he says he was never here before.",
+    question:"Você estabelece as regras da cabana. O que você diz?",
+    correct:{
+      cordial:   { text:"You can sleep here tonight. I'll keep watch.",    feedback:"She lies down near the fire fast. She is tired, or she trusts you. Maybe both." },
+      desconfiado:{ text:"You can't use the radio. Don't touch anything.", feedback:"He looks at the radio. Then at you. He moves away from it. Good." }
+    },
+    errors:[
+      { text:"You can to sleep here tonight.", gap:"Can + to-infinitive error",                         feedback:"He goes to the radio anyway. He didn't understand your words." },
+      { text:"You cannot sleeping here.",      gap:"Modal + gerund error",                              feedback:"She walks to the back room, then stops. She didn't get the right message." },
+      { text:"Can you sleep here, yes.",       gap:"Question inversion used in affirmative statement",  feedback:"He tilts his head. It starts like a question and ends like an answer." }
+    ]
+  },
+  { id:"Q9", act:"Ato I — A Chegada", level:"A2", competence:"Preposições de Tempo e Lugar",
+    narrative:"You look at the map on the wall. Someone circled the trail in red. You did not do it. The circle is old. But you are the only person here. You were always the only person here. Weren't you?",
+    question:"Você tenta entender de onde eles vieram. O que você pergunta?",
+    correct:{
+      cordial:   { text:"They arrived on a Monday, in the middle of winter.", feedback:"She nods. Yes. That is right. She wants your words to make sense." },
+      desconfiado:{ text:"Where were you at midnight?",                        feedback:"He stops. Then answers. Midnight. He says the word like a confession." }
+    },
+    errors:[
+      { text:"Where you was in midnight?",      gap:"Preposition error + auxiliary omission + word order", feedback:"She bites her lip. The question didn't come out right." },
+      { text:"They arrived in Monday.",         gap:"Preposition of time error — 'in' instead of 'on'",   feedback:"He hears 'Monday.' The other words don't connect." },
+      { text:"At what place you were, before?", gap:"Preposition placement + inversion error",            feedback:"She finds two words that make sense. She tries to answer. It is not enough." }
+    ]
+  },
+  { id:"Q10", act:"Ato I — A Chegada", level:"A2", competence:"Perguntas com Wh-",
+    narrative:"You look at the door lock one more time. It is locked — from the inside. Good. You look at them. They are looking at you. The man still does not blink. The fire goes out. The room is dark. You hear something move — behind the wall.",
+    question:"Uma última pergunta antes de dormir. O que você pergunta?",
+    correct:{
+      cordial:   { text:"What do you know about this place?", feedback:"She answers slowly. Too slowly. She knows something. You need her to trust you." },
+      desconfiado:{ text:"Who told you about this cabin?",    feedback:"The man smiles. It doesn't reach his eyes. 'No one,' he says. You don't believe him." }
+    },
+    errors:[
+      { text:"Why you choose this trail?",    gap:"Missing auxiliary in Wh- question",       feedback:"He smiles. But it is a strange smile. He didn't understand. Or he pretended not to." },
+      { text:"Who did told you about this?",  gap:"Double past marking in question form",    feedback:"She looks down. She felt the question. But the words were wrong." },
+      { text:"What you know about here?",     gap:"Missing auxiliary + place adverb misuse", feedback:"He looks at the door. Your sentence changed on the way to him." }
+    ]
+  },
+
+  // ── B1 ────────────────────────────────────────────────────
+  { id:"Q11", act:"Ato II — A Investigação", level:"B1", competence:"Present Perfect",
+    narrative:"You wake up before them. The fire has nearly gone out. The back window is open, even though you didn't open it — from the inside. You have been the only person in this cabin for months. Or so you thought.",
+    question:"You confront them. How long have they really been out there?",
+    correct:{
+      cordial:   { text:"You have been through something terrible. I can see it.", feedback:"He looks at his hands. Something in your sentence reached him — just slightly." },
+      desconfiado:{ text:"How long have you been in the woods?",                   feedback:"A long pause. 'Longer than we meant to be,' she finally says." }
+    },
+    errors:[
+      { text:"How long you are in the woods?",  gap:"Tense mismatch — simple present instead of present perfect",  feedback:"She stares at you. Something doesn't add up in the sentence." },
+      { text:"Since how long you stayed here?", gap:"Incorrect question formation with 'since' + wrong tense",     feedback:"He opens his mouth to answer, then stops. The sentence started wrong." },
+      { text:"You have stayed how much time?",  gap:"Quantity expression error — 'how much' for duration",         feedback:"She shakes her head. Not at the question — at the way it arrived." }
+    ]
+  },
+  { id:"Q12", act:"Ato II — A Investigação", level:"B1", competence:"Past Perfect",
+    narrative:"You lift a floorboard and find a notebook. The handwriting is careful and detailed — but it isn't yours. The last entry ends mid-sentence, as though whoever was writing simply stopped.",
+    question:"You found a notebook. What do you say about the timeline?",
+    correct:{
+      cordial:   { text:"I hadn't noticed the window until now. That worries me.",  feedback:"She reaches toward your arm. Doesn't touch it. 'It worries me too,' she whispers." },
+      desconfiado:{ text:"Someone had been here before you arrived.",                feedback:"The man goes very still. That sentence landed somewhere he didn't expect." }
+    },
+    errors:[
+      { text:"Someone was here before we came.",      gap:"Simple past instead of past perfect — sequence unclear",        feedback:"He nods, but without conviction. The timeline didn't come through." },
+      { text:"I didn't noticed the window before.",   gap:"Past perfect negation error — 'didn't' + past participle",     feedback:"She frowns. She knows something is off with the timing." },
+      { text:"Someone has been here before we come.", gap:"Present perfect + bare infinitive — tense sequence error",    feedback:"The notebook sits between you. The sentence didn't frame it correctly." }
+    ]
+  },
+  { id:"Q13", act:"Ato II — A Investigação", level:"B1", competence:"Reported Speech",
+    narrative:"The woman wakes up suddenly, although you didn't make any noise. She looks at the window, then at you, and says something quietly — something that makes the room feel smaller.",
+    question:"You need to tell the man what she said. What do you say?",
+    correct:{
+      cordial:   { text:"She said she had seen the light before. In this exact place.",   feedback:"He sits down slowly. What it reported was worse than he feared." },
+      desconfiado:{ text:"She told me they hadn't come alone. Someone brought them here.", feedback:"He looks at the door. He understood everything. That's what frightens you." }
+    },
+    errors:[
+      { text:"She said she seen the light before.",    gap:"Tense shift error — past participle without auxiliary",      feedback:"He squints. 'She saw it?' he asks. The tense slipped out of your hands." },
+      { text:"She told me they didn't came alone.",    gap:"Reported speech + irregular past form error",               feedback:"Your sentence carried the meaning, broken. He picks up the pieces." },
+      { text:"She says she has seen the light here.",  gap:"No backshift in reported speech — tense sequence error",   feedback:"'Now?' he asks. The tense told him the wrong time." }
+    ]
+  },
+
+  // ── B2 ────────────────────────────────────────────────────
+  { id:"Q14", act:"Ato II — A Investigação", level:"B2", competence:"Voz Passiva",
+    narrative:"You pick up the radio. The damage is too precise to be an accident. Someone destroyed it deliberately — and recently. You notice your own hands are shaking. They haven't shaken in years.",
+    question:"You examine the radio. What do you say about what happened to it?",
+    correct:{
+      cordial:   { text:"The radio was left broken. Someone made sure we couldn't call.",  feedback:"She presses her lips together. The passive landed like a fact — impersonal, undeniable." },
+      desconfiado:{ text:"The wires were cut from the outside. This was deliberate.",       feedback:"Silence. The passive voice carried a verdict. No one wanted to accept it." }
+    },
+    errors:[
+      { text:"Someone was cutted the wires.",       gap:"Passive/active confusion — agent as subject with passive form",    feedback:"Your sentence had an agent and a victim in the wrong places." },
+      { text:"The wires did been cut.",             gap:"Passive auxiliary error — 'did been' instead of 'were'",           feedback:"She nods as if she understood. But her eyes are still searching." },
+      { text:"The wires have cutted by someone.",   gap:"Present perfect passive error — missing 'been', wrong participle", feedback:"He picks up a wire. Puts it down. Your words didn't complete the thought." }
+    ]
+  },
+  { id:"Q15", act:"Ato II — A Investigação", level:"B2", competence:"Modais de Dedução",
+    narrative:"Behind a loose wall panel, you find a photograph. Three people standing in front of this cabin. The date on the back: 1987. One of the faces is familiar in a way you can't explain — because it looks exactly like you.",
+    question:"You find a photograph from 1987. What do you say?",
+    correct:{
+      cordial:   { text:"This must have been taken decades ago. But the faces look familiar.",  feedback:"The woman takes the photograph. 'Familiar how?' she asks quietly." },
+      desconfiado:{ text:"They can't have survived a winter here. Not like this.",              feedback:"He sets it face-down. He'd reached the same conclusion. He didn't want to say it first." }
+    },
+    errors:[
+      { text:"This must be taken long ago.",           gap:"Modal perfect error — 'must be' instead of 'must have been'", feedback:"She nods. The deduction arrived without its structure." },
+      { text:"They can't survived here.",              gap:"Missing 'have' in modal perfect",                             feedback:"He flinches. He understood the conclusion. The grammar left a gap." },
+      { text:"Someone might left this for us to find.",gap:"Modal perfect error — missing 'have' after 'might'",         feedback:"You meant something specific. It arrived as something vaguer." }
+    ]
+  },
+  { id:"Q16", act:"Ato II — A Investigação", level:"B2", competence:"Segunda Condicional",
+    narrative:"The man pulls a folded document from inside the notebook. He reads it slowly. He turns to the last page and shows it to you. Your name is written there — in ink that looks much older than it should be.",
+    question:"Your name is written in the contract. What do you say?",
+    correct:{
+      cordial:   { text:"If I were you, I wouldn't sign anything — not until we understand this.", feedback:"He lowers the paper. He heard the care in your conditional. He isn't sure he deserves it." },
+      desconfiado:{ text:"If this were a trap, we would already be dead. So it's something worse.", feedback:"Nobody speaks after that. Your conditional delivered a conclusion no one wanted." }
+    },
+    errors:[
+      { text:"If I was you, I wouldn't sign nothing.",     gap:"Conditional form error + double negative",                 feedback:"Your intention reached her. Your structure didn't." },
+      { text:"If this is a trap, we would already be dead.",gap:"Tense mismatch — present instead of past simple",        feedback:"The logic was almost there. The tense broke it in half." },
+      { text:"We wouldn't be here if we didn't came.",     gap:"Second conditional + irregular past form error",          feedback:"The sentence circled back on itself. The meaning got lost." }
+    ]
+  },
+  { id:"Q17", act:"Ato II — A Investigação", level:"B2", competence:"Inferência de Leitura",
+    narrative:"You open the diary. The last entry was written three days ago, although you have been alone here for weeks. The final sentence reads: 'the arrangement is permanent.' The word permanent is underlined three times.",
+    question:"The diary says 'the arrangement is permanent.' What does this most likely mean?",
+    correct:{
+      cordial:   { text:"The position of caretaker is a lifelong role, not a temporary job.",             feedback:"She reads the line again. 'Lifelong,' she says softly. You both know that's the kindest reading." },
+      desconfiado:{ text:"Whoever stays in the cabin cannot leave — the contract binds them indefinitely.",feedback:"You close the diary. The permanence settled into the room like a second cold." }
+    },
+    errors:[
+      { text:"The cabin is a temporary shelter for people passing through.", gap:"Reading misinterpretation — 'permanent' misread as temporary", feedback:"He took 'arrangement' to mean 'welcome.' The word meant something else." },
+      { text:"The owner is satisfied with the current caretaker's work.",    gap:"Incorrect inference — emotional tone misread",                 feedback:"She wants that to be true. You can see it. It isn't what the sentence says." },
+      { text:"It is a financial gift with no obligations attached.",         gap:"Literal translation error — words decoded separately",         feedback:"The two words reached him individually. Their combination didn't." }
+    ]
+  },
+
+  // ── C1 ────────────────────────────────────────────────────
+  { id:"Q18", act:"Ato III — A Revelação do Espelho", level:"C1", competence:"Subjuntivo",
+    narrative:"At the end of the corridor stands a mirror you have walked past a hundred times without incident. Tonight your reflection hesitates — a fraction of a second after you do, as though it requires a moment to decide whether to follow. The man has noticed. His breathing is shallow. Any sudden movement could accelerate whatever is already unravelling.",
+    question:"He cannot move — not even slightly. How do you make that imperative felt?",
+    correct:{
+      cordial:   { text:"It is vital that he remain still. Any movement could end this.",        feedback:"He stills completely. The subjunctive landed like a command dressed as concern — he obeyed both." },
+      desconfiado:{ text:"I insist you stay exactly where you are. Do not look at the mirror.", feedback:"He doesn't look at the mirror. The insistence reached him before the reason did." }
+    },
+    errors:[
+      { text:"It's vital he remains still.",             gap:"Indicative instead of subjunctive after 'vital that'",     feedback:"He shifts his weight. The indicative softened the instruction into a suggestion." },
+      { text:"I want you stay there.",                   gap:"Missing 'to' before infinitive after 'want'",              feedback:"He looks at you. Then at the mirror. The sentence left a gap — he stepped into it." },
+      { text:"It is vital that he will remain still.",   gap:"'Will' used in subjunctive clause — future auxiliary error",feedback:"She puts a hand on his shoulder instead. Your words scattered before they arrived." }
+    ]
+  },
+  { id:"Q19", act:"Ato III — A Revelação do Espelho", level:"C1", competence:"Condicionais Mistas",
+    narrative:"The woman has turned to face the mirror. Her reflection gazes back — but the expression it wears is not hers. It is curious, almost satisfied. The weight of every choice you've made since they arrived is pressing down on you. You understand now: you didn't find them. The cabin brought them to you.",
+    question:"The weight of every choice you've made is pressing down. What do you say — to her, and to yourself?",
+    correct:{
+      cordial:   { text:"If I were cruel, I would have left you in the forest. I'm not. We figure this out together.", feedback:"She reaches for your hand. Not your reflection's — yours. The conditional drew a line between possibility and choice." },
+      desconfiado:{ text:"If I hadn't found you, you would be dead by now. Remember that.",                            feedback:"She turns from the mirror. The conditional landed with the weight of a verdict — and she accepted it." }
+    },
+    errors:[
+      { text:"If I didn't found you, you would be dead.",      gap:"Simple past instead of past perfect in mixed conditional",               feedback:"The conditional's architecture collapsed — but she heard the intention." },
+      { text:"If I hadn't found you, you will be dead.",       gap:"Conditional tense mismatch — 'will' instead of 'would' in result clause", feedback:"The tense pulled the sentence into the future. The past got left behind." },
+      { text:"If I wasn't finding you, you would have died.",  gap:"Past continuous used incorrectly in mixed conditional if-clause",         feedback:"The form arrived before the meaning could. They didn't align." }
+    ]
+  },
+
+  // ── C2 ────────────────────────────────────────────────────
+  { id:"Q20", act:"Ato III — A Revelação do Espelho", level:"C1", competence:"Inversão para Ênfase",
+    narrative:"The reflection smiles — and you did not. The pretence has reached its limit. Whatever you are, whatever this cabin has made you over years and cycles you can no longer count, it is no longer deniable. The truth has been accumulating in the margins of every conversation, every door you locked without remembering, every face in every photograph. It is time.",
+    question:"The pretence is over. Speak with the full weight of what you now know.",
+    correct:{
+      cordial:   { text:"Never have I wanted anyone to leave as much as I want this to end well for you.",  feedback:"She stares. The inversion arrived like a confession turned inside out. She understands — something about you is not right." },
+      desconfiado:{ text:"Under no circumstances will you stay here another night.",                        feedback:"The mirror ripples. Somewhere, the door unlocks itself. Your inversion was a command the cabin understood." }
+    },
+    errors:[
+      { text:"You will stay under no circumstances.",  gap:"Failed inversion — subject before verb, negation displaced",       feedback:"He takes it as permission. Steps deeper into the corridor." },
+      { text:"Never you will return here again.",      gap:"Inversion syntax error — auxiliary not fronted",                   feedback:"She almost laughs — then doesn't. The sentence reached her, misshapen." },
+      { text:"Under no circumstances you should stay.",gap:"Inversion absent after negative adverbial",                        feedback:"He tilts his head. The emphasis you needed didn't survive the word order." }
+    ]
+  },
+  { id:"Q21", act:"Ato III — A Revelação do Espelho", level:"C2", competence:"Estruturas Causativas",
+    narrative:"The mirror has shown you everything. The contract, the arrangement, the photograph, the notebook, the name written in old ink. You are not the keeper of this cabin. You are what the cabin keeps. It ends the same way in every iteration — unless, in this precise and unrepeatable moment, you impose a different outcome.",
+    question:"You understand what you are, and what this cabin requires. How do you impose a different ending?",
+    correct:{
+      cordial:   { text:"I'll get you to understand before you go. You deserve to know what this place is.", feedback:"She stops. Turns. The causative opened a door neither of you knew was there." },
+      desconfiado:{ text:"I will have you leave immediately. Both of you. Go now, and don't look back.",     feedback:"They run. You don't watch. The causative was a command wrapped in care — and it worked." }
+    },
+    errors:[
+      { text:"I will make you leaving right now.",          gap:"Causative 'make' + gerund — should be bare infinitive",      feedback:"He hesitates on the threshold. Something in the structure stuttered. He looks back." },
+      { text:"I will have you to leave this place.",        gap:"Have + to-infinitive error — should be bare infinitive",     feedback:"She pauses. The 'to' broke the command into a request. He considers refusing." },
+      { text:"I made them to go before the mirror shows.",  gap:"Make + to-infinitive error + tense inconsistency",          feedback:"Your sentence arrived as history before the action happened. Too late." }
+    ]
+  }
+];
+
+// ── ENDINGS ───────────────────────────────────────────────────
+const endings = {
+  A_cordial:{
+    levelLabel:"Nível A1 – A2  ·  O Guardião Gentil",
+    title:"Uma Luz no Frio",
+    narrative:"You are a good person. You helped the strangers. But the woods are dangerous, and you stayed in the cabin while they left. Are you safe? You don't know. The fire is low. The door is locked. Somewhere outside, you can hear them walking. Then you can't.",
+    feedbackPT:"Você compreende expressões básicas e comandos simples em inglês. O próximo passo é praticar o passado simples e conectores como <em>because</em> e <em>but</em> para construir frases mais longas.",
+    focusAreas:"Simple Past · Conectores básicos · Formação de perguntas Wh-"
+  },
+  A_desconfiado:{
+    levelLabel:"Nível A1 – A2  ·  O Guardião Frio",
+    title:"Sozinho no Escuro",
+    narrative:"You are cold. The strangers are outside in the snow. You are alone now. The cabin is quiet — but you hear a noise. Is it a monster? You are afraid. But you expressed yourself, and they understood.",
+    feedbackPT:"Você consegue expressar vontade e negação de forma direta. Para avançar, pratique verbos auxiliares e possessivos — eles vão ampliar muito o que você consegue comunicar.",
+    focusAreas:"Verbos auxiliares · Estruturas possessivas · Perguntas Wh-"
+  },
+  B_cordial:{
+    levelLabel:"Nível B1 – B2  ·  O Guardião Empático",
+    title:"Você Começou a Lembrar",
+    narrative:"You have tried to protect them, although you felt something was wrong. You gave them shelter, but you noticed the door was already locked when they arrived. You are starting to remember things — things you did not do. You are not the hero of this story. But you tried to be.",
+    feedbackPT:"Você narra eventos e explica razões com confiança. Nuances e deduções complexas ainda escapam às vezes — foque em voz passiva e modais de dedução para chegar ao próximo nível.",
+    focusAreas:"Voz passiva · Modais de dedução · Backshift no Reported Speech"
+  },
+  B_desconfiado:{
+    levelLabel:"Nível B1 – B2  ·  O Guardião Distante",
+    title:"Eles Estão Vivos por Causa de Você",
+    narrative:"You have kept your distance because you knew the danger. You pushed them away to save their lives. They don't understand why. You stay in the dark, waiting for the transformation to finish — because you know it always finishes.",
+    feedbackPT:"Sua argumentação é sólida e seus instintos são avançados. Você ainda hesita com voz passiva e tempos compostos — sua forma precisa alcançar suas ideias.",
+    focusAreas:"Past Perfect · Voz passiva · Segunda condicional"
+  },
+  C_cordial:{
+    levelLabel:"Nível C1 – C2  ·  O Monstro Trágico",
+    title:"A Fachada Desmoronou",
+    narrative:"The facade has finally crumbled. Never had you imagined that the blood on the floor was a result of your own depravity. Your denial was your only shield, and now it lies shattered like the mirror before you. They escaped. You made sure of it. You are still here — because you are what the cabin keeps, and the cabin does not let go.",
+    feedbackPT:"Você opera em nível avançado com domínio de estruturas complexas. Subjuntivo, condicionais mistas e inversões são ferramentas precisas nas suas mãos. Refine as causativas e você chega à maestria completa.",
+    focusAreas:"Refinamento de causativas · Variação de registro · Coerência discursiva"
+  },
+  C_desconfiado:{
+    levelLabel:"Nível C1 – C2  ·  O Protetor Frio",
+    title:"O Único Monstro Aqui",
+    narrative:"Under no circumstances could they have survived your presence. You were to have been their end — yet you chose the exile of the beast over the comfort of the contract. The reflection smiles. It is a foregone conclusion: you are the only monster here, and you spent every last word of your power making sure they got out alive.",
+    feedbackPT:"Seu domínio da gramática avançada é excepcional. Inversões, condicionais mistas e causativas são instrumentos precisos. Você está operando em nível C2.",
+    focusAreas:"Precisão discursiva · Maestria de registro estilístico"
+  }
+};
+
+// ── STATE ─────────────────────────────────────────────────────
+let playerName="", playerProfile="", currentQ=0, answered=false;
+let correctCount=0, errors=[];
+let levelScores={A1:0,A2:0,B1:0,B2:0,C1:0,C2:0};
+let levelTotal ={A1:0,A2:0,B1:0,B2:0,C1:0,C2:0};
+let questionQueue=[], currentBlockIdx=0;
+
+// ── HELPERS ───────────────────────────────────────────────────
+function fadeTransition(cb){
+  const c=document.getElementById('fade-cover');
+  c.classList.add('show');
+  setTimeout(()=>{ cb(); c.classList.remove('show'); },560);
+}
+function showScreen(id){
+  fadeTransition(()=>{
+    document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    window.scrollTo(0,0);
+  });
+}
+
+// ── FLOW ──────────────────────────────────────────────────────
+function goToProfile(){
+  const v=document.getElementById('player-name').value.trim().toUpperCase();
+  if(!v){ document.getElementById('player-name').focus(); return; }
+  playerName=v; // stores the matricula code
+  showScreen('screen-profile');
+}
+
+function selectProfile(profile){
+  playerProfile=profile;
+
+  // Fill context screen based on profile
+  const ctxBlock = document.getElementById('ctx-block');
+  const ctxNote  = document.getElementById('ctx-note');
+
+  if(profile === 'cordial'){
+    ctxBlock.innerHTML = `
+      <span class="ctx-label">Quem você é</span>
+      <p>Você é o guardião de uma cabana isolada no meio da floresta. Seu trabalho é cuidar do lugar. Você mora sozinho. Não há vizinhos. Não há sinal de celular.</p>
+      <p>Você acredita que as pessoas merecem ajuda — mesmo quando aparecem no meio da noite, na chuva, sem explicação.</p>
+      <span class="ctx-label" style="margin-top:0.8rem">O que vai acontecer</span>
+      <p>Esta noite, dois estranhos batem na sua porta. Você vai precisar se comunicar com eles em inglês. O que você <em>diz</em> importa — e vai mudar a história.</p>`;
+    ctxNote.textContent = 'Dica: passe o mouse sobre as palavras em inglês sublinhadas para ver a tradução.';
+  } else {
+    ctxBlock.innerHTML = `
+      <span class="ctx-label">Quem você é</span>
+      <p>Você é o guardião de uma cabana isolada no meio da floresta. Seu trabalho é cuidar do lugar. Você mora sozinho. Não há vizinhos. Não há sinal de celular.</p>
+      <p>Você não confia em estranhos — especialmente os que aparecem no meio da noite sem aviso. Alguma coisa nessa situação não parece certa.</p>
+      <span class="ctx-label" style="margin-top:0.8rem">O que vai acontecer</span>
+      <p>Esta noite, dois estranhos batem na sua porta. Você vai precisar se comunicar com eles em inglês. O que você <em>diz</em> importa — e vai mudar a história.</p>`;
+    ctxNote.textContent = 'Dica: passe o mouse sobre as palavras em inglês sublinhadas para ver a tradução.';
+  }
+
+  showScreen('screen-context');
+}
+
+function startGame(){
+  currentBlockIdx=0;
+  loadBlock(0);
+  showScreen('screen-game');
+  setTimeout(renderQuestion,600);
+}
+
+function loadBlock(bi){
+  const b=BLOCK_RANGES[bi];
+  questionQueue=questions.slice(b.start, b.end+1);
+  currentQ=0;
+}
+
+function buildOptions(q){
+  // One correct option (matching profile) + 3 errors, shuffled
+  const correct = q.correct[playerProfile];
+  const pool = [
+    { ...correct, type:'CORRECT' },
+    ...q.errors.map(e=>({ ...e, type:'ERR' }))
+  ];
+  return pool.sort(()=>Math.random()-0.5);
+}
+
+function renderQuestion(){
+  if(currentQ>=questionQueue.length){ evaluateBlock(); return; }
+  const q=questionQueue[currentQ];
+  answered=false;
+
+  // Progress bar
+  const pb=document.getElementById('progress-bar');
+  pb.innerHTML='';
+  questionQueue.forEach((_,i)=>{
+    const p=document.createElement('div');
+    p.className='progress-pip'+(i<currentQ?' done':i===currentQ?' current':'');
+    pb.appendChild(p);
+  });
+
+  // Act label
+  const al=document.getElementById('act-label');
+  al.textContent=q.act;
+  al.style.animation='none'; al.offsetHeight; al.style.animation='fadeIn 0.5s ease forwards';
+
+  // Narrative (English + glossary) — profile-aware
+  const nb=document.getElementById('narrative-box');
+  const narrativeText = q.narrativePorPerfil
+    ? (q.narrativePorPerfil[playerProfile] || q.narrative)
+    : q.narrative;
+  if(narrativeText){
+    nb.innerHTML=renderNarrative(narrativeText); nb.style.display='block';
+    nb.style.opacity=0; nb.style.animation='none'; nb.offsetHeight;
+    nb.style.animation='fadeIn 0.8s ease 0.2s forwards';
+  } else { nb.style.display='none'; }
+
+  // Competence tag
+  const cp=document.getElementById('question-competence');
+  cp.textContent=q.competence+'  ·  '+q.level;
+  cp.style.animation='none'; cp.offsetHeight; cp.style.animation='fadeIn 0.5s ease 0.3s forwards';
+
+  // Question — Portuguese for Act I, English with glossary for Acts II/III
+  const qt=document.getElementById('question-text');
+  const isEnglishQ = currentBlockIdx > 0;
+  if(isEnglishQ){ qt.innerHTML=renderNarrative(q.question); }
+  else { qt.textContent=q.question; }
+  qt.style.animation='none'; qt.offsetHeight; qt.style.animation='fadeInDown 0.6s ease 0.4s forwards';
+
+  // Options (English)
+  const grid=document.getElementById('options-grid');
+  grid.innerHTML='';
+  grid.style.animation='none'; grid.offsetHeight; grid.style.animation='fadeInUp 0.6s ease 0.6s forwards';
+  buildOptions(q).forEach(opt=>{
+    const btn=document.createElement('button');
+    btn.className='option-btn';
+    btn.textContent=opt.text;
+    btn.onclick=()=>selectOption(btn,opt,q);
+    grid.appendChild(btn);
+  });
+
+  document.getElementById('feedback-box').className='feedback-box';
+  document.getElementById('btn-next').className='btn-next';
+}
+
+function selectOption(btn,opt,q){
+  if(answered)return;
+  answered=true;
+  levelTotal[q.level]=(levelTotal[q.level]||0)+1;
+
+  const all=document.querySelectorAll('.option-btn');
+  const fb=document.getElementById('feedback-box');
+
+  if(opt.type==='CORRECT'){
+    btn.classList.add('chosen-correct');
+    correctCount++;
+    levelScores[q.level]=(levelScores[q.level]||0)+1;
+    fb.className='feedback-box correct show';
+  } else {
+    btn.classList.add('chosen-err');
+    errors.push({question:q.id,competence:q.competence,level:q.level,gap:opt.gap,chosen:opt.text});
+    fb.className='feedback-box err show';
+  }
+  fb.textContent=opt.feedback;
+  all.forEach(b=>{ if(b!==btn) b.classList.add('neutral'); });
+  document.getElementById('btn-next').className='btn-next show';
+}
+
+function nextQuestion(){
+  currentQ++;
+  document.getElementById('feedback-box').className='feedback-box';
+  document.getElementById('btn-next').className='btn-next';
+  renderQuestion();
+}
+
+function evaluateBlock(){
+  const b=BLOCK_RANGES[currentBlockIdx];
+  let correct=0,total=0;
+  b.levels.forEach(lv=>{ correct+=(levelScores[lv]||0); total+=(levelTotal[lv]||0); });
+  const sustained=total>0&&(correct/total)>=0.66;
+
+  if(!sustained||currentBlockIdx===BLOCK_RANGES.length-1){
+    showEnding(sustained);
+  } else {
+    currentBlockIdx++;
+    loadBlock(currentBlockIdx);
+    renderQuestion();
+  }
+}
+
+function showEnding(sustainedLast){
+  let group;
+  if(currentBlockIdx===0) group='A';
+  else if(currentBlockIdx===1) group=sustainedLast?'B':'A';
+  else group=sustainedLast?'C':'B';
+
+  const key=group+'_'+playerProfile;
+  const end=endings[key];
+
+  // Fine-grained level
+  let displayLevel='A1';
+  if(group==='A') displayLevel=(levelScores.A2/(levelTotal.A2||1))>=0.66?'A2':'A1';
+  if(group==='B') displayLevel=(levelScores.B2/(levelTotal.B2||1))>=0.66?'B2':'B1';
+  if(group==='C') displayLevel=(levelScores.C2/(levelTotal.C2||1))>=0.66?'C2':'C1';
+
+  document.getElementById('ending-level').textContent=end.levelLabel;
+  document.getElementById('ending-title').textContent=end.title;
+  document.getElementById('ending-narrative').innerHTML=end.narrative;
+
+  // Chips — level hidden from student, goes to sheet only
+  const chips=document.getElementById('score-chips');
+  chips.innerHTML='';
+  const totalQ=Object.values(levelTotal).reduce((a,b)=>a+b,0);
+  [{label:'Acertos',value:correctCount+'/'+totalQ,hi:true},
+   {label:'Perfil',value:playerProfile==='cordial'?'Cordial':'Desconfiado'}
+  ].forEach(c=>{
+    const el=document.createElement('div');
+    el.className='chip'+(c.hi?' hi':'');
+    el.textContent=c.label+': '+c.value;
+    chips.appendChild(el);
+  });
+
+  // Feedback block (Portuguese)
+  const fb=document.getElementById('ending-feedback');
+  let html='<strong>Perfil Linguístico</strong>'+end.feedbackPT;
+  if(end.focusAreas) html+='<br><br><strong>Áreas para Focar</strong>'+end.focusAreas;
+  if(errors.length>0){
+    html+='<br><br><strong>Erros Registrados</strong>';
+    html+=errors.map(e=>`${e.question}  ·  ${e.level}  ·  ${e.competence}<br><em>${e.gap}</em>`).join('<br><br>');
+  }
+  fb.innerHTML=html;
+
+  showScreen('screen-ending');
+  sendToSheet(displayLevel,totalQ);
+}
+
+// ── GOOGLE SHEETS ─────────────────────────────────────────────
+async function sendToSheet(level,totalQ){
+  if(!SHEET_URL||SHEET_URL.includes('YOUR_GOOGLE'))return;
+  document.getElementById('sending-overlay').classList.add('show');
+  const payload={
+    timestamp:new Date().toISOString(), name:playerName,
+    finalLevel:level, profile:playerProfile,
+    score:correctCount, total:totalQ,
+    errorsCount:errors.length,
+    errors:errors.map(e=>`${e.question}|${e.level}|${e.competence}|${e.gap}`).join(' ;; '),
+    A1_score:(levelScores.A1||0)+'/'+(levelTotal.A1||0),
+    A2_score:(levelScores.A2||0)+'/'+(levelTotal.A2||0),
+    B1_score:(levelScores.B1||0)+'/'+(levelTotal.B1||0),
+    B2_score:(levelScores.B2||0)+'/'+(levelTotal.B2||0),
+    C1_score:(levelScores.C1||0)+'/'+(levelTotal.C1||0),
+    C2_score:(levelScores.C2||0)+'/'+(levelTotal.C2||0)
+  };
+  try{
+    await fetch(SHEET_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+  }catch(e){console.warn('Sheet sync failed:',e);}
+  finally{document.getElementById('sending-overlay').classList.remove('show');}
+}
+
+function restartGame(){
+  currentQ=0; answered=false; correctCount=0; errors=[]; currentBlockIdx=0; questionQueue=[];
+  playerName=''; playerProfile='';
+  levelScores={A1:0,A2:0,B1:0,B2:0,C1:0,C2:0};
+  levelTotal ={A1:0,A2:0,B1:0,B2:0,C1:0,C2:0};
+  document.getElementById('player-name').value='';
+  showScreen('screen-intro');
+}
+
+document.getElementById('player-name').addEventListener('keydown',e=>{ if(e.key==='Enter') goToProfile(); });
+</script>
+</body>
+</html>
